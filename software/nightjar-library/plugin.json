@@ -1,0 +1,11 @@
+{
+  "name": "Nightjar Library",
+  "author": "HarryBMa",
+  "flags": [],
+  "api_version": 1,
+  "publish": {
+    "tags": ["streaming", "library", "moonlight", "nightjar"],
+    "description": "Keeps the games of your Nightjar PCs in the Steam library, next to the ones installed here.",
+    "image": ""
+  }
+}
