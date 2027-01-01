@@ -12,7 +12,7 @@ Nightjar's own Decky plugin adds games one at a time. This one does all of them,
 You need [Decky Loader](https://decky.xyz). In a terminal on the box, as your own user:
 
 ```bash
-curl -fsSL https://github.com/HarryBMa/pc-console-setup/releases/download/nightjar-library-v1.0.0/install.sh | bash
+curl -fsSL https://raw.githubusercontent.com/HarryBMa/pc-console-setup/nightjar-library-v1.0.0/software/nightjar-library/install.sh | bash
 ```
 
 It installs Nightjar too, if it is missing. Then open Nightjar once and pair your PC.
@@ -21,7 +21,7 @@ Or, with Nightjar already there, without a terminal: turn on Decky's settings > 
 mode, and enter this under Developer > Install Plugin from URL:
 
 ```
-https://github.com/HarryBMa/pc-console-setup/releases/download/nightjar-library-v1.0.0/nightjar-library.zip
+https://raw.githubusercontent.com/HarryBMa/pc-console-setup/nightjar-library-v1.0.0/software/nightjar-library/nightjar-library.zip
 ```
 
 To update, do the same again. Settings and tiles stay.
@@ -63,11 +63,12 @@ Node.js 22.18 or later, and Python 3:
 ```bash
 npm ci --ignore-scripts
 npm test
-npm run package     # out/nightjar-library.zip
+npm run package     # nightjar-library.zip
 ```
 
-For a release: raise the version in `package.json`, `install.sh` and the addresses above, then publish
-the ZIP and `install.sh` under the tag `nightjar-library-v<version>`.
+The ZIP is kept in this folder, because the addresses above point at it. For a new version: raise the
+number in `package.json`, `install.sh` and those addresses, run `npm run package`, commit, and push the
+tag `nightjar-library-v<version>`.
 
 | File | What |
 | --- | --- |

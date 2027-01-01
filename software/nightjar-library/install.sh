@@ -1,11 +1,11 @@
 #!/usr/bin/env bash
 # Installs Nightjar and the Nightjar Library plugin on a Linux box that runs Steam in Game Mode.
 # Run it as your own user:   bash install.sh
-# It takes nightjar-library.zip from its own folder, or else from the release below.
+# It takes nightjar-library.zip from its own folder, or else from the address below.
 set -euo pipefail
 
 VERSION=1.0.0
-RELEASE=https://github.com/HarryBMa/pc-console-setup/releases/download/nightjar-library-v$VERSION/nightjar-library.zip
+ADDRESS=https://raw.githubusercontent.com/HarryBMa/pc-console-setup/nightjar-library-v$VERSION/software/nightjar-library/nightjar-library.zip
 APP=io.github.ramazankara.nightjar
 REF=https://ramazankara.github.io/nightjar/flatpak/nightjar.flatpakref
 FLATHUB=https://dl.flathub.org/repo/flathub.flatpakrepo
@@ -55,7 +55,7 @@ main() {
     if [ -z "$SELF" ] || [ ! -f "$zip" ]; then
         say "Downloading the plugin..."
         zip="$new/nightjar-library.zip"
-        curl -fsSL --proto '=https' -o "$zip" "$RELEASE" || die "The download failed: $RELEASE"
+        curl -fsSL --proto '=https' -o "$zip" "$ADDRESS" || die "The download failed: $ADDRESS"
     fi
 
     say "Installing the plugin (this needs your password: Decky's folder belongs to root)..."

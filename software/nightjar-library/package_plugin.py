@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Packs the built plugin as out/nightjar-library.zip, which Decky installs. Run `npm run build` first."""
+"""Packs the built plugin as nightjar-library.zip, which Decky installs. Run `npm run build` first."""
 
 import json
 import zipfile
@@ -26,8 +26,7 @@ def main() -> None:
     # The source travels along, so that the plugin can be changed and built again.
     for path in [*(HERE / name for name in SOURCE), *sorted((HERE / "src").iterdir()), *sorted((HERE / "tests").glob("*.*"))]:
         files[path.relative_to(HERE).as_posix()] = path.read_bytes()
-    out = HERE / "out" / "nightjar-library.zip"
-    out.parent.mkdir(exist_ok=True)
+    out = HERE / "nightjar-library.zip"
     with zipfile.ZipFile(out, "w", zipfile.ZIP_DEFLATED) as archive:
         for name, data in files.items():
             info = zipfile.ZipInfo(f"{folder}/{name}", (2027, 1, 1, 0, 0, 0))
